@@ -6,7 +6,6 @@ _reading the last string from massive file with comma-delimiter and seek for jus
 `df -h | grep -v -E 'tmpfs|loop'`
 
 ### Convert MAC-address
-_set your mac:_  
 `echo $mac | awk '{print toupper($0)}' | sed s/":"/""/g | sed s/"-"/""/g`
 
 ### Colorize output in bash
@@ -16,6 +15,58 @@ GREEN='\033[0;32m'
 NC='\033[0m' # No Color
 echo -e "This is ${RED}red${NC}"
 echo -e "And this is ${GREEN}green${NC}"
+```
+
+### Multiple rename by template
+```
+#!/bin/bash
+for file in *.ext
+do
+    mv "$file" "${file%%.*}-appended-text.ext"
+done
+```
+
+### Remove EXIF from all files in folder
+_need to install mogrify (imagemagick)_  
+```
+#!/bin/bash
+ls | while read element
+do
+    mogrify -strip -taint $element
+done
+```
+
+### Random touch files
+```
+#!/bin/bash
+ls | while read element
+do
+    touch $element
+    sleep $[ ($RANDOM % 120) + 1 ]s
+done
+```
+
+### Create encrypted archive
+```
+#!/bin/bash
+echo "Input new archive name(*.zip):"
+read arch
+echo "Set folder path:"
+#set the full path to save directory tree
+read folder
+zip -er $arch $folder
+```
+
+### Run all shell-scripts from folder and subfolders
+```
+#!/bin/bash
+dir=$(dirname "$0")
+shopt -s dotglob
+
+find $dir/* -prune -type d | while IFS= read -r d; do
+    script=$(ls $d | grep -i ".*.sh")
+    (cd $d && exec ./$script)
+done
 ```
 
 ### Get BSSID
@@ -38,6 +89,9 @@ _LLDP:_
 `echo %your string here%|tr -d '\n'|wc -c`  
 _or_  
 `echo %your string here% | awk '{print length}'`
+
+### sed in section
+`cat %inputfile% | sed -e "/%section_start%/,/%section_end%/ s/%template%/$var/"`
 
 ### Transform name
 ```
