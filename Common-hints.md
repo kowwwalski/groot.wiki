@@ -93,6 +93,9 @@ _or_
 ### sed in section
 `cat %inputfile% | sed -e "/%section_start%/,/%section_end%/ s/%template%/$var/"`
 
+### sed multiple
+`cat %inputfile% | sed "s/, /\n/g; s/\'//g; s/\[//g; s/\]//g"`
+
 ### Transform name
 ```
 #!/bin/bash
