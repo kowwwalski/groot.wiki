@@ -133,3 +133,16 @@ find . -name "*.srt" -exec iconv -f CP1256 -t UTF-8 {} -o path-to-target-directo
 ### Get macOS previous shutdown reason
 `log show --predicate 'eventMessage contains "Previous shutdown cause"' --last 24h`
 
+### Reboot printer
+```
+#!/bin/bash
+echo "Set printer name:"
+read prn
+snmpset -v 1 -c public $prn ".1.3.6.1.2.1.43.5.1.1.3.1" i 4
+```
+
+### Reset printer
+**Warning! This command resets printer to factory defaults**
+```
+snmpset -v1 -c public %printer% 1.3.6.1.2.1.43.5.1.1.3.1 i 6
+```
