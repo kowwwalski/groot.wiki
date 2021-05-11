@@ -76,6 +76,14 @@ _linux (set your network name):_
 _macos:_  
 `/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport -I | grep BSSID`
 
+### macOS get saved WiFi pwd
+```
+#!/bin/bash
+echo "Type network name:"
+read network
+security find-generic-password -ga $network | grep "password:"
+```
+
 ### Bypass ssh/scp keycheck
 `-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null`
 
@@ -105,6 +113,18 @@ loginname=$(echo $dispname | awk '{print tolower($0)}' | sed -e 's/[[:space:]]/\
 echo $loginname
 
 exit 0
+```
+
+### Codepage manipulations
+```
+#chcp from cp1251 to utf-8 for 1 file
+iconv -f CP1251 -t utf-8 %inputfile% > %outputfile%
+#
+#multiple
+find . -type f -name '*.php' -print -exec iconv -f euc-kr -t utf-8 {} -o {}.utf8 \;
+#
+#cd path-to-source-directory
+find . -name "*.srt" -exec iconv -f CP1256 -t UTF-8 {} -o path-to-target-directory/{} \;
 ```
 
 ### Get macOS uptime
