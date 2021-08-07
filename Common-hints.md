@@ -8,6 +8,9 @@ _reading the last string from massive file with comma-delimiter and seek for jus
 ### Convert MAC-address
 `echo $mac | awk '{print toupper($0)}' | sed s/":"/""/g | sed s/"-"/""/g`
 
+### Copy files from subfolders by extension
+`find . -name \*.xls -exec cp {} newDir \;`
+
 ### Colorize output in bash
 ```
 RED='\033[0;31m'
