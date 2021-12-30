@@ -93,7 +93,7 @@ security find-generic-password -ga $network | grep "password:"
 ### Bypass ssh/scp keycheck
 `-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null`
 
-### Catch packets and grab switch/port from it
+### Catch packets and grab switch/port
 _CDP:_  
 `tcpdump -nn -v -i $en -s 1500 -c 1 'ether[20:2] == 0x2000' | grep -E 'Device-ID|Port-ID'`  
 _LLDP:_  
