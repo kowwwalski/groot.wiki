@@ -14,6 +14,21 @@ and reverse:
 ### Copy files from subfolders by extension
 `find . -name \*.xls -exec cp {} newDir \;`
 
+### Check free disk space
+```
+#!/bin/bash
+# check if free disk space more than 10GB
+
+# get result as clean integer in kilo's:
+freekilos=$(df -k ~ | tail -1 | awk '{print int($4)}')
+
+if [ $freekilos -gt 10000000 ]; then
+  echo "You've got enough space"
+else
+  echo "You DON'T have enough space"
+fi
+```
+
 ### Colorize output in bash
 ```
 RED='\033[0;31m'
