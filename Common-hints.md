@@ -85,7 +85,7 @@ dir=$(dirname "$0")
 shopt -s dotglob
 
 find $dir/* -prune -type d | while IFS= read -r d; do
-    script=$(ls $d | grep -i ".*.sh")
+    script=$(ls $d | grep -i ".*.sh$")
     (cd $d && exec ./$script)
 done
 ```
