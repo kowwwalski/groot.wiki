@@ -5,6 +5,9 @@ _reading the last string from massive file with comma-delimiter and seek for jus
 ### df with exclusion
 `df -h | grep -v -E 'tmpfs|loop'`
 
+### Check temp no lm-sensors
+`cat /sys/class/thermal/thermal_zone*/temp | sed 's/\(.\)..$/.\1C/'`
+
 ### Convert MAC-address
 `echo $mac | awk '{print toupper($0)}' | sed s/":"/""/g | sed s/"-"/""/g`
 
