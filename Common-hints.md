@@ -24,7 +24,7 @@ and reverse:
 `/bin/echo -e "\x1b\x5b\x48\x1b\x5b\x32\x4a\c"`
 
 ### Find patterns from 1 file in another one
-grep -oFf pattern_file search_file | grep -voFf - pattern_file
+`grep -oFf pattern_file search_file | grep -voFf - pattern_file`
 
 ### Check free disk space
 ```
