@@ -17,6 +17,15 @@ and reverse:
 ### Copy files from subfolders by extension
 `find . -name \*.xls -exec cp {} newDir \;`
 
+### Bash redirect
+`bash -c 'diff <(cat $file1 | cut -d "," -f 1 | sed s/\"//g | sort) <(cat $file2 | cut -d " " -f 1 | sort)'`
+
+### Clear screen
+`/bin/echo -e "\x1b\x5b\x48\x1b\x5b\x32\x4a\c"`
+
+### Find patterns from 1 file in another one
+grep -oFf pattern_file search_file | grep -voFf - pattern_file
+
 ### Check free disk space
 ```
 #!/bin/bash
